@@ -1,113 +1,112 @@
 # Adaptive Control Challenges
 
-JavaScript implementations of three adaptive control strategies for nonlinear mechanical and aircraft systems, evaluated using the browser-based [Control Challenges](https://janismac.github.io/ControlChallenges/) simulation environment.
+Adaptive control of nonlinear mechanical and aircraft systems using JavaScript and browser-based simulations.
 
-This academic project explores how online parameter adaptation can improve reference tracking when plant parameters are uncertain. It includes nine controller implementations, recorded simulation demonstrations, original experimental plots and a Python telemetry-processing utility.
+![JavaScript](https://img.shields.io/badge/JavaScript-Controllers-F7DF1E?logo=javascript&logoColor=black) ![Python](https://img.shields.io/badge/Python-Data%20Analysis-3776AB?logo=python&logoColor=white) ![Control Systems](https://img.shields.io/badge/Domain-Control%20Systems-2563EB)
 
-**Tech stack:** JavaScript · Python · Adaptive control · Nonlinear systems · Model reference adaptive control · Data visualization
+**9 controllers · 3 adaptive control methods · 3 simulation scenarios**
 
-## Simulation scenarios
+[Open simulator](https://janismac.github.io/ControlChallenges/) · [Technical report](docs/technical-report.md) · [Results and recordings](results/)
 
-| Block on a slope | Airplane takeoff | Airplane landing |
-| :---: | :---: | :---: |
-| ![Block simulation](results/previews/block-on-slope.jpg) | ![Takeoff simulation](results/previews/airplane-takeoff.jpg) | ![Landing simulation](results/previews/airplane-landing.jpg) |
-| Regulate position to 0 | Track an altitude of 600 m and horizontal speed of 50 m/s | Descend and reduce speed for landing |
+<p align="center">
+  <img src="results/previews/block-on-slope.jpg" width="30%" alt="Block on a slope simulation" />
+  <img src="results/previews/airplane-takeoff.jpg" width="30%" alt="Airplane takeoff simulation" />
+  <img src="results/previews/airplane-landing.jpg" width="30%" alt="Airplane landing simulation" />
+</p>
+<p align="center"><sub>Block on a slope &nbsp; • &nbsp; Airplane takeoff &nbsp; • &nbsp; Airplane landing</sub></p>
 
-## Controller implementations
+## Overview
 
-Each file is self-contained and exposes the `controlFunction` callback expected by the simulator.
+This academic engineering project investigates online parameter adaptation for reference tracking and regulation in systems with uncertain physical parameters. It combines nonlinear controller design, browser-based simulation, and experimental data analysis.
 
-| Challenge | Adaptive feedback linearization | Adaptive backstepping | MIT rule (MRAC) |
-| --- | --- | --- | --- |
-| Block on a slope | [JavaScript](controllers/block-on-slope/feedback-linearization.js) | [JavaScript](controllers/block-on-slope/backstepping.js) | [JavaScript](controllers/block-on-slope/mit-rule.js) |
-| Airplane takeoff | [JavaScript](controllers/airplane-takeoff/feedback-linearization.js) | [JavaScript](controllers/airplane-takeoff/backstepping.js) | [JavaScript](controllers/airplane-takeoff/mit-rule.js) |
-| Airplane landing | [JavaScript](controllers/airplane-landing/feedback-linearization.js) | [JavaScript](controllers/airplane-landing/backstepping.js) | [JavaScript](controllers/airplane-landing/mit-rule.js) |
+The controllers are implemented as standalone JavaScript functions for the [Control Challenges](https://janismac.github.io/ControlChallenges/) simulation environment. Python is used to process and visualize recorded aircraft telemetry.
 
-- **Adaptive feedback linearization:** estimated plant parameters, nonlinear compensation and second-order response shaping.
-- **Adaptive backstepping:** recursive tracking-error design, virtual controls and online parameter updates.
-- **MIT rule:** model-reference adaptive control with gradient-based gain adjustment, sensitivity filters and Euler integration.
+## Control methods
 
-See the [technical report](docs/technical-report.md) for implementation details, assumptions and observed limitations.
+- **Adaptive feedback linearization:** compensates for nonlinear dynamics using online estimates of uncertain plant parameters.
+- **Adaptive backstepping:** constructs virtual controls and recursive tracking errors to determine the control input and parameter updates.
+- **MIT rule (MRAC):** adjusts controller gains through gradient-based adaptation against a reference model.
 
-## Run the controllers
-
-1. Open [Control Challenges](https://janismac.github.io/ControlChallenges/) in a desktop browser.
-2. Select the corresponding block-on-slope, airplane-takeoff or airplane-landing challenge from the challenge menu.
-3. Open one of the `.js` files listed above. Copy the entire file into the simulator's code editor, replacing the existing controller.
-4. Restart the simulation to reset the adaptive parameters and run the controller. Check the on-screen state variables and the Errors & Warnings panel.
-5. Repeat with another controller under the same initial conditions for a qualitative comparison.
-
-No local JavaScript installation or build is required to use the online simulator. The MIT controllers use the simulator's `monitor()` function; the slope MIT implementation also reads the `#variableInfo` DOM element. Do not combine several controller files in one editor session.
-
-## Recorded results
-
-These plots and recordings originate from the supplied academic project; they are not newly simulated benchmark results.
+### Controller source code
 
 | Scenario | Feedback linearization | Backstepping | MIT rule |
-| --- | --- | --- | --- |
-| Block on a slope | [Plots](results/plots/block-on-slope/feedback-linearization/) · [Video](results/videos/block-on-slope/feedback-linearization.mp4) | [Plots](results/plots/block-on-slope/backstepping/) · [Video](results/videos/block-on-slope/backstepping.mp4) | [Plots](results/plots/block-on-slope/mit-rule/) |
-| Airplane takeoff | [Plots](results/plots/airplane-takeoff/feedback-linearization/) · [Video](results/videos/airplane-takeoff/feedback-linearization.mp4) | [Plots](results/plots/airplane-takeoff/backstepping/) · [Video](results/videos/airplane-takeoff/backstepping.mp4) | [Plots](results/plots/airplane-takeoff/mit-rule/) |
-| Airplane landing | [Plots](results/plots/airplane-landing/feedback-linearization/) · [Video](results/videos/airplane-landing/feedback-linearization.mp4) | [Plots](results/plots/airplane-landing/backstepping/) · [Video](results/videos/airplane-landing/backstepping.mp4) | Controller supplied; no matching labeled result assets were provided |
+| :--- | :---: | :---: | :---: |
+| Block on a slope | [Code](controllers/block-on-slope/feedback-linearization.js) | [Code](controllers/block-on-slope/backstepping.js) | [Code](controllers/block-on-slope/mit-rule.js) |
+| Airplane takeoff | [Code](controllers/airplane-takeoff/feedback-linearization.js) | [Code](controllers/airplane-takeoff/backstepping.js) | [Code](controllers/airplane-takeoff/mit-rule.js) |
+| Airplane landing | [Code](controllers/airplane-landing/feedback-linearization.js) | [Code](controllers/airplane-landing/backstepping.js) | [Code](controllers/airplane-landing/mit-rule.js) |
 
-### Example: block position and velocity response
+## Simulation results
 
-| Feedback linearization | Backstepping |
-| :---: | :---: |
-| ![Feedback linearization states](results/plots/block-on-slope/feedback-linearization/state_time.jpg) | ![Backstepping states](results/plots/block-on-slope/backstepping/state_time.jpg) |
+<p align="center">
+  <img src="results/plots/aircraft-telemetry.png" width="85%" alt="Recorded aircraft telemetry time series" />
+</p>
+<p align="center"><sub>Aircraft telemetry reconstructed from 6,419 recorded samples using the included Python analysis script. The source log does not identify the controller used.</sub></p>
 
-The original report describes position regulation in approximately 4 s with feedback linearization and slightly under 5 s with backstepping; the latter exhibited smoother control effort in the recorded example. The takeoff feedback-linearization run reached the altitude reference but settled near 44 m/s rather than the desired 50 m/s. Backstepping approached both references, but the report notes that the simulator's termination criteria were not met closely enough. These are qualitative observations from individual runs, not controlled statistical comparisons.
+The original report documents block position regulation in approximately 4 seconds with feedback linearization and slightly under 5 seconds with backstepping. The latter produced smoother control effort in the recorded example. Aircraft takeoff experiments also highlight challenges in tracking both altitude and speed simultaneously.
 
-### Recorded aircraft telemetry
+These observations come from individual recorded simulations, not a standardized benchmark or a proof of closed-loop stability.
 
-![Aircraft telemetry](results/plots/aircraft-telemetry.png)
+**Explore the original plots and recordings:**
 
-The supplied aircraft log contains 6,419 samples from 0.02 to 128.38 s. The exact controller and run configuration were not identified in the archive; the telemetry is therefore not attributed to a specific method. The plot is regenerated from the original values using the included Python script.
+| Scenario | Plots | Feedback linearization | Backstepping |
+| :--- | :---: | :---: | :---: |
+| Block on a slope | [Plots](results/plots/block-on-slope/) | [Video](results/videos/block-on-slope/feedback-linearization.mp4) | [Video](results/videos/block-on-slope/backstepping.mp4) |
+| Airplane takeoff | [Plots](results/plots/airplane-takeoff/) | [Video](results/videos/airplane-takeoff/feedback-linearization.mp4) | [Video](results/videos/airplane-takeoff/backstepping.mp4) |
+| Airplane landing | [Plots](results/plots/airplane-landing/) | [Video](results/videos/airplane-landing/feedback-linearization.mp4) | [Video](results/videos/airplane-landing/backstepping.mp4) |
 
-## Reproduce telemetry processing
+MIT-rule plots are available for the block and takeoff scenarios. No labeled MIT landing results or MIT videos were supplied.
 
-Python 3.10+ and matplotlib are required. From the repository root:
+## Getting started
 
-```bash
-python -m venv .venv
-```
+### Run a simulation
 
-Activate the virtual environment (`source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in Windows PowerShell), then run:
+1. Open [Control Challenges](https://janismac.github.io/ControlChallenges/) in a desktop browser.
+2. Select a matching challenge: block on a slope, airplane takeoff, or airplane landing.
+3. Copy the full contents of the corresponding JavaScript controller into the simulator's code editor, replacing the existing code.
+4. Restart the simulation to reset the adaptive state and observe its response.
+
+No local JavaScript installation is needed for the online simulator.
+
+### Analyze telemetry locally
+
+Requires Python 3.10+ and matplotlib. From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/plot_telemetry.py
 ```
 
-This produces `outputs/aircraft-telemetry.csv` and `outputs/aircraft-telemetry.png`. Add `--show` for an interactive plot, or provide another five-line telemetry log as the positional argument. See [data format](data/README.md).
+The script exports a CSV and a PNG plot to `outputs/`. See the [data documentation](data/README.md) for the log format and usage details.
 
-## Local checks
+<details>
+<summary><b>Repository structure and automated checks</b></summary>
+
+```text
+controllers/    JavaScript controllers by scenario
+results/        Simulation plots, previews and videos
+data/           Raw telemetry and processed CSV
+scripts/        Python telemetry processing
+tests/          JavaScript and Python tests
+docs/           Technical report and source notes
+.github/        Automated checks
+```
+
+Run the local checks from the repository root:
 
 ```bash
 node tests/smoke-test.cjs
 python -m unittest discover -s tests
 ```
 
-The JavaScript checks require Node.js (tested with v22), but no npm dependencies. They load each controller independently and check finite outputs on representative inputs using mocked browser hooks. The Python checks validate the original telemetry and rejection of malformed records. These checks are also configured in GitHub Actions. They do **not** establish closed-loop stability or successful challenge completion.
+The Node.js smoke tests verify controller callbacks on representative inputs using mocked browser hooks. Python tests check telemetry parsing. These tests do not establish closed-loop stability or successful challenge completion.
 
-## Repository structure
+</details>
 
-```text
-controllers/       Nine simulator-ready JavaScript controllers, grouped by scenario
-results/
-  plots/           Original plots, extracted MIT plots and regenerated telemetry plot
-  previews/        Frames from the original simulation recordings
-  videos/          Six compact MP4 simulation recordings
-data/              Original logs and parsed CSV
-scripts/           Python telemetry-processing utility
-tests/             JavaScript and Python smoke tests
-docs/              Technical report and source notes
-.github/workflows/  Automated repository checks
-```
+## Authors and attribution
 
-## Scope and attribution
+**Georgios Stasinos · Vasileios Chouliaras**  
+Academic project — Adaptive Control and Reinforcement Learning, February 2025.
 
-Academic project for *Adaptive Control and Reinforcement Learning*, February 2025, by Georgios Stasinos and Vasileios Chouliaras (names transliterated from the original report). This repository covers the adaptive control component; no reinforcement-learning agent is included. The external simulation environment is [Control Challenges by Janis Mac](https://janismac.github.io/ControlChallenges/). The simulator is not redistributed here. See [source notes](docs/source-notes.md) for provenance and packaging changes.
+This repository covers the adaptive control component of the project. The external simulation environment is [Control Challenges by Janis Mac](https://janismac.github.io/ControlChallenges/). See the [technical report](docs/technical-report.md) and [source notes](docs/source-notes.md) for implementation details, limitations and provenance.
 
-This is educational simulation code, not a controller validated for physical aircraft or machinery. No license was supplied with the project; confirm co-author and third-party permissions before selecting a license or making the repository public.
-#   a d a p t i v e - c o n t r o l - c h a l l e n g e s  
- 
+*Educational simulation code; not validated for physical aircraft or machinery.*
